@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(netstat -ano)",
+      "Bash(cmd /c \"netstat -ano | findstr 3306\")",
+      "Bash(JAVA_HOME=\"C:/Program Files/Java/jdk-17.0.1\" mvn spring-boot:run)",
+      "Bash(echo \"Backend started with PID $!\")",
+      "Bash(echo \"Backend PID: $!\")",
+      "Bash(npm start *)",
+      "Bash(echo \"Frontend PID: $!\")",
+      "Bash(npm install *)",
+      "Bash(cmd /c \"netstat -ano | findstr 8082\")"
+    ]
+  }
+}
