@@ -82,22 +82,22 @@ const RESOURCES: Resource[] = [
         <i class="bi bi-rss-fill"></i><span>Feed</span></a>
       <a class="esprit-nav-item" routerLink="/profile">
         <i class="bi bi-person-circle"></i><span>Mon Profil</span></a>
-      <div class="esprit-nav-item" style="cursor:pointer">
-        <i class="bi bi-people-fill"></i><span>Directory</span></div>
+      <a class="esprit-nav-item" routerLink="/members">
+        <i class="bi bi-people-fill"></i><span>Directory</span></a>
       <a class="esprit-nav-item" routerLink="/mentoring" routerLinkActive="feed-active">
         <i class="bi bi-mortarboard-fill"></i><span>Mentoring</span></a>
-      <div class="esprit-nav-item" style="cursor:pointer">
-        <i class="bi bi-briefcase-fill"></i><span>Jobs</span></div>
-      <div class="esprit-nav-item" style="cursor:pointer">
-        <i class="bi bi-images"></i><span>Photos</span></div>
-      <div class="esprit-nav-item" style="cursor:pointer">
-        <i class="bi bi-people-fill"></i><span>Groups</span></div>
-      <div class="esprit-nav-item" style="cursor:pointer">
-        <i class="bi bi-calendar-event-fill"></i><span>Events</span></div>
-      <div class="esprit-nav-item" style="cursor:pointer">
-        <i class="bi bi-folder-fill"></i><span>Resources</span></div>
-      <div class="esprit-nav-item" style="cursor:pointer">
-        <i class="bi bi-info-circle-fill"></i><span>Info & Support</span></div>
+      <a class="esprit-nav-item" routerLink="/feed" [queryParams]="{filter: 'JOB_SHARE'}">
+        <i class="bi bi-briefcase-fill"></i><span>Jobs</span></a>
+      <a class="esprit-nav-item" routerLink="/feed" [queryParams]="{filter: 'ARTICLE'}">
+        <i class="bi bi-images"></i><span>Photos</span></a>
+      <a class="esprit-nav-item" routerLink="/members">
+        <i class="bi bi-people-fill"></i><span>Groups</span></a>
+      <a class="esprit-nav-item" routerLink="/mentoring/relationships">
+        <i class="bi bi-calendar-event-fill"></i><span>Events</span></a>
+      <a class="esprit-nav-item" href="javascript:void(0)" (click)="openResources()" style="cursor:pointer">
+        <i class="bi bi-folder-fill"></i><span>Resources</span></a>
+      <a class="esprit-nav-item" routerLink="/home">
+        <i class="bi bi-info-circle-fill"></i><span>Info & Support</span></a>
     </div>
     <div class="ec-card p-2 mb-2" *ngIf="auth.isLoggedIn()">
       <div style="font-size:0.7rem;color:var(--muted-2);font-weight:700;text-transform:uppercase;padding:6px 12px 4px;letter-spacing:0.08em;">Administration</div>
@@ -586,5 +586,18 @@ export class HomeComponent implements OnInit {
 
   goFeedTag(tag: string): void {
     this.router.navigate(['/feed']);
+  }
+
+  openResources(): void {
+    const token = this.auth.getToken();
+    if (!token) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    const user = this.auth.getCurrentUser();
+    const role = user?.role ?? 'STUDENT';
+    const email = user?.email ?? '';
+    const params = new URLSearchParams({ token, role, email });
+    window.location.href = `http://localhost:4203/?${params.toString()}`;
   }
 }

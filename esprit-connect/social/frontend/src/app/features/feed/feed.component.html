@@ -67,12 +67,12 @@
            style="font-size:0.7rem;opacity:0.6"></i>
       </div>
       <div *ngIf="openMenus['jobs']" class="esprit-nav-sub">
-        <a href="#" onclick="return false">Toutes les offres</a>
-        <a href="#" onclick="return false">Stages</a>
-        <a href="#" onclick="return false">CDI / CDD</a>
+        <a routerLink="/feed" [queryParams]="{filter: 'JOB_SHARE'}">Toutes les offres</a>
+        <a routerLink="/search" [queryParams]="{q: 'stage'}">Stages</a>
+        <a routerLink="/search" [queryParams]="{q: 'CDI'}">CDI / CDD</a>
       </div>
 
-      <a class="esprit-nav-item" href="#" onclick="return false">
+      <a class="esprit-nav-item" routerLink="/feed" [queryParams]="{filter: 'ARTICLE'}" routerLinkActive="feed-active">
         <i class="bi bi-images"></i><span>Photos</span>
       </a>
 
@@ -84,8 +84,8 @@
            style="font-size:0.7rem;opacity:0.6"></i>
       </div>
       <div *ngIf="openMenus['groups']" class="esprit-nav-sub">
-        <a href="#" onclick="return false">Mes groupes</a>
-        <a href="#" onclick="return false">Découvrir</a>
+        <a routerLink="/members">Mes groupes</a>
+        <a routerLink="/search">Découvrir</a>
       </div>
 
       <!-- Events (expandable) -->
@@ -96,14 +96,14 @@
            style="font-size:0.7rem;opacity:0.6"></i>
       </div>
       <div *ngIf="openMenus['events']" class="esprit-nav-sub">
-        <a href="#" onclick="return false">Calendrier</a>
-        <a href="#" onclick="return false">À venir</a>
+        <a routerLink="/mentoring/relationships">Calendrier</a>
+        <a routerLink="/feed" [queryParams]="{filter: 'ARTICLE'}">À venir</a>
       </div>
 
-      <a class="esprit-nav-item" href="#" onclick="return false">
+      <a class="esprit-nav-item" href="javascript:void(0)" (click)="openResources()" style="cursor:pointer">
         <i class="bi bi-folder-fill"></i><span>Ressources</span>
       </a>
-      <a class="esprit-nav-item" href="#" onclick="return false">
+      <a class="esprit-nav-item" routerLink="/home" routerLinkActive="feed-active">
         <i class="bi bi-info-circle-fill"></i><span>Info & Support</span>
       </a>
     </div>

@@ -69,6 +69,19 @@ export class FeedComponent implements OnInit, AfterViewInit, OnDestroy {
     private router: Router
   ) {}
 
+  openResources(): void {
+    const token = this.authService.getToken();
+    if (!token) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    const user = this.authService.getCurrentUser();
+    const role = user?.role ?? 'STUDENT';
+    const email = user?.email ?? '';
+    const params = new URLSearchParams({ token, role, email });
+    window.location.href = `http://localhost:4203/?${params.toString()}`;
+  }
+
   ngOnInit(): void {
     const filterParam = this.route.snapshot.queryParamMap.get('filter');
     if (filterParam) {
